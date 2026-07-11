@@ -74,8 +74,8 @@ export default function Dashboard() {
   };
 
   const handleLogout = async () => {
-    await signOut({ callbackURL: "/" });
-    router.push("/");
+    await signOut();
+    router.push("/login");
     router.refresh();
   };
 

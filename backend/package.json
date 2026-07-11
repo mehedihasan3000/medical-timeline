@@ -2,11 +2,12 @@
   "name": "medical-timeline-backend",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "vercel-build": "echo 'No build needed - @vercel/node compiles TypeScript natively'",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.1.2",
