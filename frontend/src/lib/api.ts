@@ -69,3 +69,56 @@ export const medicalEventsApi = {
     });
   },
 };
+
+// ---------------------------------------------------------------------------
+// Admin API
+// ---------------------------------------------------------------------------
+export interface AdminStats {
+  totalUsers: number;
+  totalEvents: number;
+  eventsByType: { type: string; count: number }[];
+  recentUsers: AdminUser[];
+  recentEvents: MedicalEvent[];
+}
+
+export interface AdminUser {
+  _id: string;
+  name: string;
+  email: string;
+  role: string;
+  image?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminEvent extends MedicalEvent {
+  user: { _id: string; name: string; email: string } | null;
+}
+
+export const adminApi = {
+  getStats: (): Promise<AdminStats> => {
+    return apiRequest("/api/admin/stats");
+  },
+  getUsers: (): Promise<AdminUser[]> => {
+    return apiRequest("/api/admin/users");
+  },
+  updateUserRole: (id: string, role: "admin" | "user"): Promise<AdminUser> => {
+    return apiRequest(`/api/admin/users/${id}/role`, {
+      method: "PUT",
+      body: JSON.stringify({ role }),
+    });
+  },
+  deleteUser: (id: string): Promise<{ message: string }> => {
+    return apiRequest(`/api/admin/users/${id}`, {
+      method: "DELETE",
+    });
+  },
+  getEvents: (): Promise<AdminEvent[]> => {
+    return apiRequest("/api/admin/events");
+  },
+  deleteEvent: (id: string): Promise<{ message: string }> => {
+    return apiRequest(`/api/admin/events/${id}`, {
+      method: "DELETE",
+    });
+  },
+};

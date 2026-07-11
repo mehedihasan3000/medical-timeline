@@ -1,8 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Spinner } from "@heroui/react";
 import { useSession, signOut } from "@/lib/auth-client";
 import { medicalEventsApi, MedicalEvent, CreateEventInput } from "@/lib/api";
 import AddEventModal from "@/components/AddEventModal";
@@ -138,13 +138,21 @@ export default function Dashboard() {
             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-teal-500 to-blue-600 flex items-center justify-center shadow-lg shadow-teal-500/20">
               <HeartPulse className="text-white w-5 h-5" />
             </div>
-            <span className="text-lg font-bold tracking-tight">Medical Timeline</span>
+            <Link href="/" className="text-lg font-bold tracking-tight">Medical Timeline</Link>
           </div>
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex flex-col items-end">
               <span className="text-sm font-semibold">{session.user.name}</span>
               <span className="text-xs text-zinc-500">{session.user.email}</span>
             </div>
+            {(session.user as any).role === "admin" && (
+              <Link
+                href="/admin"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-semibold hover:bg-teal-500/20 transition-colors"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" /> Admin
+              </Link>
+            )}
             <div className="w-9 h-9 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-teal-400">
               <Person className="w-5 h-5" />
             </div>
