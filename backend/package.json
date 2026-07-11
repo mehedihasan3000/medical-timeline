@@ -2,9 +2,10 @@
   "name": "medical-timeline-backend",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "tsc",
-    "vercel-build": "echo 'No build needed - @vercel/node compiles TypeScript natively'",
+    "vercel-build": "echo skip",
     "start": "node dist/index.js",
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
