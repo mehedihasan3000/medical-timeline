@@ -349,9 +349,15 @@ export default function Home() {
           <div>
             <h4 className="text-sm font-semibold text-white mb-4">Features</h4>
             <ul className="space-y-3">
-              {["Appointments", "Medications", "Vaccinations", "Lab Results", "Symptoms"].map(f => (
-                <li key={f}>
-                  <span className="text-xs text-zinc-500 cursor-default">{f}</span>
+              {[
+                { name: "Appointments", href: "/appointments" },
+                { name: "Medications", href: "/medications" },
+                { name: "Vaccinations", href: "/vaccinations" },
+              ].map(f => (
+                <li key={f.name}>
+                  <Link href={f.href} className="text-xs text-zinc-500 hover:text-teal-400 transition-colors">
+                    {f.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -362,19 +368,19 @@ export default function Home() {
             <h4 className="text-sm font-semibold text-white mb-4">Support</h4>
             <ul className="space-y-3">
               <li>
-                <a href="mailto:support@medicaltimeline.app" className="text-xs text-zinc-500 hover:text-teal-400 transition-colors inline-flex items-center gap-1.5">
+                <Link href="/contact" className="text-xs text-zinc-500 hover:text-teal-400 transition-colors inline-flex items-center gap-1.5">
                   <Envelope className="w-3 h-3" /> Contact Us
-                </a>
+                </Link>
               </li>
               <li>
-                <span className="text-xs text-zinc-500 inline-flex items-center gap-1.5 cursor-default">
+                <Link href="/privacy" className="text-xs text-zinc-500 hover:text-teal-400 transition-colors inline-flex items-center gap-1.5">
                   <Lock className="w-3 h-3" /> Privacy First
-                </span>
+                </Link>
               </li>
               <li>
-                <span className="text-xs text-zinc-500 inline-flex items-center gap-1.5 cursor-default">
-                  <Globe className="w-3 h-3" /> HIPAA-Inspired
-                </span>
+                <Link href="/about" className="text-xs text-zinc-500 hover:text-teal-400 transition-colors inline-flex items-center gap-1.5">
+                  <Globe className="w-3 h-3" /> About
+                </Link>
               </li>
             </ul>
           </div>
